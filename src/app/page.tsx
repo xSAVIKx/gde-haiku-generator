@@ -47,22 +47,22 @@ const themes: {
 }[] = [
   {
     name: 'Google',
-    icon: <GoogleIcon className="size-6" />,
+    icon: <GoogleIcon className="size-5" />,
     description: 'Innovating for a better future, one search at a time.',
   },
   {
     name: 'GDE',
-    icon: <Lightbulb className="size-6" />,
+    icon: <Lightbulb className="size-5" />,
     description: 'Experts passionate about sharing knowledge and experience.',
   },
   {
     name: 'GDG',
-    icon: <Users className="size-6" />,
+    icon: <Users className="size-5" />,
     description: 'Community-run developer groups for learning and connection.',
   },
   {
     name: 'DevFest',
-    icon: <Ticket className="size-6" />,
+    icon: <Ticket className="size-5" />,
     description: 'Global tech conferences by local developer communities.',
   },
 ];
@@ -74,7 +74,6 @@ function SubmitButton() {
       type="submit"
       disabled={pending}
       className="w-full transition-all"
-      size="lg"
     >
       {pending ? (
         <>
@@ -120,7 +119,7 @@ export default function Home() {
     }
     if (formState.haiku) {
       if (!history.includes(formState.haiku)) {
-        setHistory((prev) => [formState.haiku!, ...prev]);
+        setHistory((prev) => [formState.haiku!, ...prev].slice(0, 5));
       }
       setDisplayHaiku(formState.haiku);
       setHaikuKey((prev) => prev + 1);
@@ -129,67 +128,26 @@ export default function Home() {
   }, [formState, toast, history]);
 
   return (
-    <main className="container mx-auto px-4 py-8 md:py-16">
-      <div className="max-w-2xl mx-auto">
-        <header className="text-center mb-12">
-          <h1 className="font-headline text-4xl md:text-5xl font-bold tracking-tight text-primary">
+    <main className="container mx-auto px-4 py-8">
+      <div className="max-w-md mx-auto">
+        <header className="text-center mb-8">
+          <h1 className="font-headline text-3xl md:text-4xl font-bold tracking-tight text-primary">
             GDE Haiku Generator
           </h1>
-          <p className="mt-4 text-lg text-muted-foreground">
-            Crafting 5-7-5 poetry with a touch of Google magic. Select a theme
-            and let AI create a unique haiku for you.
+          <p className="mt-2 text-md text-muted-foreground">
+            Select a theme and let AI craft a 5-7-5 poem for you.
           </p>
         </header>
 
-        <Card className="mb-8 shadow-lg overflow-hidden">
-          <CardHeader>
-            <CardTitle>Create a New Haiku</CardTitle>
-            <CardDescription>Choose your inspiration.</CardDescription>
-          </CardHeader>
-          <CardContent>
-            <form action={formAction} ref={formRef} className="space-y-6">
-              <RadioGroup
-                name="theme"
-                className="grid grid-cols-1 sm:grid-cols-2 gap-4"
-              >
-                {themes.map((theme) => (
-                  <Label
-                    key={theme.name}
-                    htmlFor={theme.name}
-                    className="flex flex-col items-center justify-center rounded-md border-2 border-muted bg-popover p-4 hover:bg-accent hover:text-accent-foreground has-[:checked]:border-primary has-[:checked]:bg-primary/5 cursor-pointer transition-colors"
-                  >
-                    <RadioGroupItem
-                      value={theme.name}
-                      id={theme.name}
-                      className="sr-only"
-                    />
-                    <div className="mb-3 rounded-full border p-3 text-primary group-has-[:checked]:bg-primary group-has-[:checked]:text-primary-foreground">
-                      {theme.icon}
-                    </div>
-                    <span className="mb-1 font-bold">{theme.name}</span>
-                    <span className="text-center text-sm text-muted-foreground">
-                      {theme.description}
-                    </span>
-                  </Label>
-                ))}
-              </RadioGroup>
-              <SubmitButton />
-            </form>
-          </CardContent>
-        </Card>
-
-        <section>
-          <h2 className="text-2xl font-bold font-headline mb-4">
-            Generated Haiku
-          </h2>
-          <Card className="min-h-[160px] flex items-center justify-center animate-fade-in shadow-md">
+        <section className="mb-6">
+          <Card className="min-h-[140px] flex items-center justify-center animate-fade-in shadow-md">
             <CardContent className="p-6 w-full">
               {formState.haiku && isClient && displayHaiku === formState.haiku ? (
                 <div
                   key={haikuKey}
                   className="animate-in fade-in-0 duration-1000"
                 >
-                  <blockquote className="text-center text-xl md:text-2xl font-serif italic text-foreground">
+                  <blockquote className="text-center text-lg md:text-xl font-serif italic text-foreground">
                     {displayHaiku.split('\n').map((line, index) => (
                       <p key={index}>{line}</p>
                     ))}
@@ -204,16 +162,50 @@ export default function Home() {
           </Card>
         </section>
 
+        <Card className="shadow-lg overflow-hidden">
+          <CardHeader className="p-4">
+            <CardTitle className="text-xl">Create a New Haiku</CardTitle>
+            <CardDescription>Choose your inspiration.</CardDescription>
+          </CardHeader>
+          <CardContent className="p-4 pt-0">
+            <form action={formAction} ref={formRef} className="space-y-4">
+              <RadioGroup
+                name="theme"
+                className="grid grid-cols-2 gap-2"
+              >
+                {themes.map((theme) => (
+                  <Label
+                    key={theme.name}
+                    htmlFor={theme.name}
+                    className="flex flex-col items-center justify-center rounded-md border-2 border-muted bg-popover p-3 hover:bg-accent hover:text-accent-foreground has-[:checked]:border-primary has-[:checked]:bg-primary/5 cursor-pointer transition-colors"
+                  >
+                    <RadioGroupItem
+                      value={theme.name}
+                      id={theme.name}
+                      className="sr-only"
+                    />
+                    <div className="mb-2 rounded-full border p-2 text-primary group-has-[:checked]:bg-primary group-has-[:checked]:text-primary-foreground">
+                      {theme.icon}
+                    </div>
+                    <span className="mb-1 font-bold text-sm">{theme.name}</span>
+                  </Label>
+                ))}
+              </RadioGroup>
+              <SubmitButton />
+            </form>
+          </CardContent>
+        </Card>
+
         {history.length > 0 && (
-          <section className="mt-12">
-            <h2 className="text-2xl font-bold font-headline mb-4">
+          <section className="mt-8">
+            <h2 className="text-xl font-bold font-headline mb-3">
               Your Haiku History
             </h2>
-            <div className="space-y-4">
+            <div className="space-y-2">
               {history.map((haiku, index) => (
                 <Card key={index} className="bg-card/80">
-                  <CardContent className="p-4">
-                    <blockquote className="text-muted-foreground italic">
+                  <CardContent className="p-3">
+                    <blockquote className="text-muted-foreground italic text-sm">
                       {haiku.split('\n').map((line, i) => (
                         <p key={i}>{line}</p>
                       ))}
