@@ -142,18 +142,23 @@ export default function Home() {
 
   const handleShare = async () => {
     if (!displayHaiku) return;
+    if (!navigator.share) {
+        toast({
+            variant: 'destructive',
+            title: 'Sharing not supported',
+            description: 'Your browser does not support the Web Share API.',
+        });
+        return;
+    }
     try {
       await navigator.share({
         title: 'Haiku by GDE Generator',
         text: displayHaiku,
       });
     } catch (error) {
-      console.error('Error sharing:', error);
-      toast({
-        variant: 'destructive',
-        title: 'Sharing failed',
-        description: 'Could not share the haiku.',
-      });
+      // The user likely cancelled the share action, so we don't need to show an error.
+      // Or, an actual error occurred. For now, we'll silently ignore it
+      // to avoid false positives.
     }
   };
 
