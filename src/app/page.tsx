@@ -8,7 +8,7 @@ import {
   useActionState,
 } from 'react';
 import { useFormStatus } from 'react-dom';
-import { Lightbulb, Users, Ticket, WandSparkles } from 'lucide-react';
+import { Lightbulb, Users, Ticket, WandSparkles, Copy, Share2 } from 'lucide-react';
 
 import { createHaikuAction } from '@/app/actions';
 import { Button } from '@/components/ui/button';
@@ -18,11 +18,11 @@ import {
   CardHeader,
   CardTitle,
   CardDescription,
+  CardFooter,
 } from '@/components/ui/card';
 import { Label } from '@/components/ui/label';
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import { useToast } from '@/hooks/use-toast';
-import { Skeleton } from '@/components/ui/skeleton';
 
 const GoogleIcon = (props: ComponentProps<'svg'>) => (
   <svg
@@ -104,9 +104,13 @@ export default function Home() {
   const [isClient, setIsClient] = useState(false);
   const [displayHaiku, setDisplayHaiku] = useState<string | null>(null);
   const [haikuKey, setHaikuKey] = useState(0);
+  const [canShare, setCanShare] = useState(false);
 
   useEffect(() => {
     setIsClient(true);
+    if (navigator.share) {
+      setCanShare(true);
+    }
   }, []);
 
   useEffect(() => {
@@ -127,6 +131,32 @@ export default function Home() {
     }
   }, [formState, toast, history]);
 
+  const handleCopy = () => {
+    if (!displayHaiku) return;
+    navigator.clipboard.writeText(displayHaiku);
+    toast({
+      title: 'Copied to clipboard!',
+      description: 'You can now paste the haiku anywhere.',
+    });
+  };
+
+  const handleShare = async () => {
+    if (!displayHaiku) return;
+    try {
+      await navigator.share({
+        title: 'Haiku by GDE Generator',
+        text: displayHaiku,
+      });
+    } catch (error) {
+      console.error('Error sharing:', error);
+      toast({
+        variant: 'destructive',
+        title: 'Sharing failed',
+        description: 'Could not share the haiku.',
+      });
+    }
+  };
+
   return (
     <main className="container mx-auto px-4 py-8">
       <div className="max-w-md mx-auto">
@@ -140,8 +170,8 @@ export default function Home() {
         </header>
 
         <section className="mb-6">
-          <Card className="min-h-[140px] flex items-center justify-center animate-fade-in shadow-md">
-            <CardContent className="p-6 w-full">
+          <Card className="min-h-[160px] flex flex-col justify-between animate-fade-in shadow-md">
+            <CardContent className="p-6 w-full flex-grow flex items-center justify-center">
               {formState.haiku && isClient && displayHaiku === formState.haiku ? (
                 <div
                   key={haikuKey}
@@ -159,6 +189,18 @@ export default function Home() {
                 </p>
               )}
             </CardContent>
+            {displayHaiku && (
+              <CardFooter className="p-2 border-t justify-end gap-2">
+                <Button variant="ghost" size="icon" onClick={handleCopy} title="Copy haiku">
+                  <Copy className="size-4" />
+                </Button>
+                {canShare && (
+                  <Button variant="ghost" size="icon" onClick={handleShare} title="Share haiku">
+                    <Share2 className="size-4" />
+                  </Button>
+                )}
+              </CardFooter>
+            )}
           </Card>
         </section>
 
