@@ -105,12 +105,16 @@ export default function Home() {
   const [displayHaiku, setDisplayHaiku] = useState<string | null>(null);
   const [haikuKey, setHaikuKey] = useState(0);
   const [canShare, setCanShare] = useState(false);
+  const [defaultTheme, setDefaultTheme] = useState<Theme | null>(null);
 
   useEffect(() => {
     setIsClient(true);
     if (navigator.share) {
       setCanShare(true);
     }
+    // Set a random default theme on mount
+    const randomTheme = themes[Math.floor(Math.random() * themes.length)].name;
+    setDefaultTheme(randomTheme);
   }, []);
 
   useEffect(() => {
@@ -216,8 +220,9 @@ export default function Home() {
           </CardHeader>
           <CardContent className="p-4 pt-0">
             <form action={formAction} ref={formRef} className="space-y-4">
-              <RadioGroup
+              {defaultTheme && <RadioGroup
                 name="theme"
+                defaultValue={defaultTheme}
                 className="grid grid-cols-2 gap-2"
               >
                 {themes.map((theme) => (
@@ -237,7 +242,7 @@ export default function Home() {
                     <span className="mb-1 font-bold text-sm">{theme.name}</span>
                   </Label>
                 ))}
-              </RadioGroup>
+              </RadioGroup>}
               <SubmitButton />
             </form>
           </CardContent>
