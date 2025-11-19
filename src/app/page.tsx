@@ -1,7 +1,13 @@
 'use client';
 
-import { useEffect, useState, useRef, type ComponentProps } from 'react';
-import { useFormState, useFormStatus } from 'react-dom';
+import {
+  useEffect,
+  useState,
+  useRef,
+  type ComponentProps,
+  useActionState,
+} from 'react';
+import { useFormStatus } from 'react-dom';
 import { Lightbulb, Users, Ticket, WandSparkles } from 'lucide-react';
 
 import { createHaikuAction } from '@/app/actions';
@@ -91,7 +97,7 @@ const initialState = {
 };
 
 export default function Home() {
-  const [formState, formAction] = useFormState(createHaikuAction, initialState);
+  const [formState, formAction] = useActionState(createHaikuAction, initialState);
   const [history, setHistory] = useState<string[]>([]);
   const { toast } = useToast();
   const formRef = useRef<HTMLFormElement>(null);
