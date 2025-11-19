@@ -166,6 +166,19 @@ export default function Home() {
     }
   };
 
+  const handleKeyDown = (event: React.KeyboardEvent<HTMLFormElement>) => {
+    if (event.key === 'Enter') {
+      // We don't want to insert a newline, so we prevent the default behavior.
+      if (!event.shiftKey && !event.ctrlKey && !event.altKey && !event.metaKey) {
+        event.preventDefault();
+        // The submit button is the only submittable element in the form,
+        // so we can look for it and click it.
+        const submitButton = (event.currentTarget as HTMLFormElement).querySelector<HTMLButtonElement>('button[type="submit"]');
+        submitButton?.click();
+      }
+    }
+  };
+
   return (
     <main className="container mx-auto px-4 py-8">
       <div className="max-w-md mx-auto">
@@ -219,7 +232,7 @@ export default function Home() {
             <CardDescription>Choose your inspiration.</CardDescription>
           </CardHeader>
           <CardContent className="p-4 pt-0">
-            <form action={formAction} ref={formRef} className="space-y-4">
+            <form action={formAction} ref={formRef} className="space-y-4" onKeyDown={handleKeyDown}>
               {defaultTheme && <RadioGroup
                 name="theme"
                 defaultValue={defaultTheme}
