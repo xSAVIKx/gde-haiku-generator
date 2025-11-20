@@ -102,14 +102,12 @@ export default function Home() {
   const { toast } = useToast();
   const formRef = useRef<HTMLFormElement>(null);
   
-  const [isClient, setIsClient] = useState(false);
   const [displayHaiku, setDisplayHaiku] = useState<string | null>(null);
   const [haikuKey, setHaikuKey] = useState(0);
   const [canShare, setCanShare] = useState(false);
-  const [defaultTheme, setDefaultTheme] = useState<Theme | null>(null);
+  const [defaultTheme, setDefaultTheme] = useState<Theme>('Google');
 
   useEffect(() => {
-    setIsClient(true);
     setHistory(historyService.getHistory());
     if (navigator.share) {
       setCanShare(true);
@@ -162,8 +160,6 @@ export default function Home() {
       });
     } catch (error) {
       // The user likely cancelled the share action, so we don't need to show an error.
-      // Or, an actual error occurred. For now, we'll silently ignore it
-      // to avoid false positives.
     }
   };
 
@@ -203,7 +199,7 @@ export default function Home() {
         <section className="mb-6">
           <Card className="min-h-[160px] flex flex-col justify-between animate-fade-in shadow-md">
             <CardContent className="p-6 w-full flex-grow flex items-center justify-center">
-              {formState.haiku && isClient && displayHaiku === formState.haiku ? (
+              {displayHaiku ? (
                 <div
                   key={haikuKey}
                   className="animate-in fade-in-0 duration-1000"
@@ -242,7 +238,7 @@ export default function Home() {
           </CardHeader>
           <CardContent className="p-4 pt-0">
             <form action={formAction} ref={formRef} className="space-y-4" onKeyDown={handleKeyDown}>
-              {defaultTheme && <RadioGroup
+              <RadioGroup
                 name="theme"
                 defaultValue={defaultTheme}
                 className="grid grid-cols-2 gap-2"
@@ -264,7 +260,7 @@ export default function Home() {
                     <span className="mb-1 font-bold text-sm">{theme.name}</span>
                   </Label>
                 ))}
-              </RadioGroup>}
+              </RadioGroup>
               <SubmitButton />
             </form>
           </CardContent>
