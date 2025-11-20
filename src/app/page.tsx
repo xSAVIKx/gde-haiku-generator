@@ -187,10 +187,12 @@ export default function Home() {
     <main className="container mx-auto px-4 py-8">
       <div className="max-w-md mx-auto">
         <header className="text-center mb-8 flex flex-col items-center gap-2">
-          <AppLogo className="size-10 text-primary" />
-          <h1 className="font-headline text-3xl md:text-4xl font-bold tracking-tight text-primary">
-            GDE Haiku Generator
-          </h1>
+          <div className="flex items-center justify-center gap-3">
+            <AppLogo className="size-10 text-primary" />
+            <h1 className="font-headline text-3xl md:text-4xl font-bold tracking-tight text-primary">
+              GDE Haiku Generator
+            </h1>
+          </div>
           <p className="mt-2 text-md text-muted-foreground">
             Select a theme and let AI craft a 5-7-5 poem for you.
           </p>
