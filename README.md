@@ -1,4 +1,4 @@
-# GDE Haiku Generator
+# ![icon <](./public/favicon.svg) GDE Haiku Generator
 
 This is a web application that generates haikus based on selected themes related to Google technologies and communities. Built with Next.js and powered by Google's Gemini AI model via Genkit, it offers a simple and creative experience.
 
