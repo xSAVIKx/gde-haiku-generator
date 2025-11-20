@@ -109,9 +109,7 @@ export default function Home() {
 
   useEffect(() => {
     setHistory(historyService.getHistory());
-    if (navigator.share) {
-      setCanShare(true);
-    }
+    setCanShare(!!navigator.share);
     // Set a random default theme on mount
     const randomTheme = themes[Math.floor(Math.random() * themes.length)].name;
     setDefaultTheme(randomTheme);
@@ -266,13 +264,13 @@ export default function Home() {
           </CardContent>
         </Card>
 
-        {history.length > 0 && (
-          <section className="mt-8">
-            <h2 className="text-xl font-bold font-headline mb-3">
-              Your Haiku History
-            </h2>
-            <div className="space-y-3">
-              {history.map((haiku, index) => (
+        <section className="mt-8">
+          <h2 className="text-xl font-bold font-headline mb-3">
+            Your Haiku History
+          </h2>
+          <div className="space-y-3">
+            {history.length > 0 ? (
+              history.map((haiku, index) => (
                 <Card key={index} className="bg-card/80 flex flex-col">
                   <CardContent className="p-4 flex-grow">
                     <blockquote className="text-muted-foreground italic text-sm">
@@ -295,10 +293,12 @@ export default function Home() {
                      </Button>
                   </CardFooter>
                 </Card>
-              ))}
-            </div>
-          </section>
-        )}
+              ))
+            ) : (
+              <p className="text-sm text-muted-foreground italic text-center">Your haiku history is empty.</p>
+            )}
+          </div>
+        </section>
       </div>
     </main>
   );
