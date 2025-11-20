@@ -11,6 +11,7 @@ import { useFormStatus } from 'react-dom';
 import { Lightbulb, Users, Ticket, WandSparkles, Copy, Share2, Trash2 } from 'lucide-react';
 
 import { createHaikuAction } from '@/app/actions';
+import { AppLogo } from '@/components/app-logo';
 import { Button } from '@/components/ui/button';
 import {
   Card,
@@ -185,7 +186,8 @@ export default function Home() {
   return (
     <main className="container mx-auto px-4 py-8">
       <div className="max-w-md mx-auto">
-        <header className="text-center mb-8">
+        <header className="text-center mb-8 flex flex-col items-center gap-2">
+          <AppLogo className="size-10 text-primary" />
           <h1 className="font-headline text-3xl md:text-4xl font-bold tracking-tight text-primary">
             GDE Haiku Generator
           </h1>
