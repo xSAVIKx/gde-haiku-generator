@@ -23,6 +23,7 @@ import {
 import { Label } from '@/components/ui/label';
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import { useToast } from '@/hooks/use-toast';
+import { historyService } from '@/services/history';
 
 const GoogleIcon = (props: ComponentProps<'svg'>) => (
   <svg
@@ -109,6 +110,7 @@ export default function Home() {
 
   useEffect(() => {
     setIsClient(true);
+    setHistory(historyService.getHistory());
     if (navigator.share) {
       setCanShare(true);
     }
@@ -126,14 +128,13 @@ export default function Home() {
       });
     }
     if (formState.haiku) {
-      if (!history.includes(formState.haiku)) {
-        setHistory((prev) => [formState.haiku!, ...prev].slice(0, 5));
-      }
+      const newHistory = historyService.addHaikuToHistory(formState.haiku);
+      setHistory(newHistory);
       setDisplayHaiku(formState.haiku);
       setHaikuKey((prev) => prev + 1);
       formRef.current?.reset();
     }
-  }, [formState, toast, history]);
+  }, [formState, toast]);
 
   const handleCopy = () => {
     if (!displayHaiku) return;
