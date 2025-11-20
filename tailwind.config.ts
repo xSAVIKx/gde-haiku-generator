@@ -10,10 +10,9 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        body: ['PT Sans', 'sans-serif'],
-        headline: ['PT Sans', 'sans-serif'],
+        headline: ['sans-serif'],
         code: ['monospace'],
-        serif: ['"PT Serif"', 'serif'],
+        serif: ['serif'],
       },
       colors: {
         background: 'hsl(var(--background))',
