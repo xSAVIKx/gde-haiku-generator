@@ -41,7 +41,23 @@ function addHaikuToHistory(haiku: string): string[] {
   return newHistory;
 }
 
+function removeHaikuFromHistory(haiku: string): string[] {
+  if (typeof window === 'undefined') {
+    return [];
+  }
+  const currentHistory = getHistory();
+  const newHistory = currentHistory.filter((item) => item !== haiku);
+
+  try {
+    localStorage.setItem(HISTORY_KEY, JSON.stringify(newHistory));
+  } catch (error) {
+    console.error('Failed to save haiku history to localStorage', error);
+  }
+  return newHistory;
+}
+
 export const historyService = {
   getHistory,
   addHaikuToHistory,
+  removeHaikuFromHistory,
 };

@@ -8,7 +8,7 @@ import {
   useActionState,
 } from 'react';
 import { useFormStatus } from 'react-dom';
-import { Lightbulb, Users, Ticket, WandSparkles, Copy, Share2 } from 'lucide-react';
+import { Lightbulb, Users, Ticket, WandSparkles, Copy, Share2, Trash2 } from 'lucide-react';
 
 import { createHaikuAction } from '@/app/actions';
 import { Button } from '@/components/ui/button';
@@ -136,17 +136,17 @@ export default function Home() {
     }
   }, [formState, toast]);
 
-  const handleCopy = () => {
-    if (!displayHaiku) return;
-    navigator.clipboard.writeText(displayHaiku);
+  const handleCopy = (haiku: string) => {
+    if (!haiku) return;
+    navigator.clipboard.writeText(haiku);
     toast({
       title: 'Copied to clipboard!',
       description: 'You can now paste the haiku anywhere.',
     });
   };
 
-  const handleShare = async () => {
-    if (!displayHaiku) return;
+  const handleShare = async (haiku: string) => {
+    if (!haiku) return;
     if (!navigator.share) {
         toast({
             variant: 'destructive',
@@ -158,13 +158,21 @@ export default function Home() {
     try {
       await navigator.share({
         title: 'Haiku by GDE Generator',
-        text: displayHaiku,
+        text: haiku,
       });
     } catch (error) {
       // The user likely cancelled the share action, so we don't need to show an error.
       // Or, an actual error occurred. For now, we'll silently ignore it
       // to avoid false positives.
     }
+  };
+
+  const handleRemoveHistory = (haiku: string) => {
+    const newHistory = historyService.removeHaikuFromHistory(haiku);
+    setHistory(newHistory);
+    toast({
+      title: 'Haiku removed from history.',
+    });
   };
 
   const handleKeyDown = (event: React.KeyboardEvent<HTMLFormElement>) => {
@@ -214,11 +222,11 @@ export default function Home() {
             </CardContent>
             {displayHaiku && (
               <CardFooter className="p-2 border-t justify-end gap-2">
-                <Button variant="ghost" size="icon" onClick={handleCopy} title="Copy haiku">
+                <Button variant="ghost" size="icon" onClick={() => handleCopy(displayHaiku)} title="Copy haiku">
                   <Copy className="size-4" />
                 </Button>
                 {canShare && (
-                  <Button variant="ghost" size="icon" onClick={handleShare} title="Share haiku">
+                  <Button variant="ghost" size="icon" onClick={() => handleShare(displayHaiku)} title="Share haiku">
                     <Share2 className="size-4" />
                   </Button>
                 )}
@@ -267,16 +275,29 @@ export default function Home() {
             <h2 className="text-xl font-bold font-headline mb-3">
               Your Haiku History
             </h2>
-            <div className="space-y-2">
+            <div className="space-y-3">
               {history.map((haiku, index) => (
-                <Card key={index} className="bg-card/80">
-                  <CardContent className="p-3">
+                <Card key={index} className="bg-card/80 flex flex-col">
+                  <CardContent className="p-4 flex-grow">
                     <blockquote className="text-muted-foreground italic text-sm">
                       {haiku.split('\n').map((line, i) => (
                         <p key={i}>{line}</p>
                       ))}
                     </blockquote>
                   </CardContent>
+                  <CardFooter className="p-2 border-t justify-end gap-1">
+                     <Button variant="ghost" size="icon" onClick={() => handleCopy(haiku)} title="Copy haiku">
+                       <Copy className="size-4" />
+                     </Button>
+                     {canShare && (
+                       <Button variant="ghost" size="icon" onClick={() => handleShare(haiku)} title="Share haiku">
+                         <Share2 className="size-4" />
+                       </Button>
+                     )}
+                     <Button variant="ghost" size="icon" onClick={() => handleRemoveHistory(haiku)} title="Remove from history">
+                       <Trash2 className="size-4" />
+                     </Button>
+                  </CardFooter>
                 </Card>
               ))}
             </div>
