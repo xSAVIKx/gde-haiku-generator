@@ -3,13 +3,13 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "bun --bun next dev --turbopack -p 9002",
-    "genkit:dev": "bun --bun genkit start -- tsx src/ai/dev.ts",
-    "genkit:watch": "bun --bun genkit start -- tsx --watch src/ai/dev.ts",
-    "build": "NODE_ENV=production bun --bun next build",
-    "start": "bun --bun next start",
-    "lint": "bun --bun next lint",
-    "typecheck": "bun --bun tsc --noEmit"
+    "dev": "bun x next dev --turbopack -p 9002",
+    "genkit:dev": "bun x genkit start -- tsx src/ai/dev.ts",
+    "genkit:watch": "bun x genkit start -- tsx --watch src/ai/dev.ts",
+    "build": "NODE_ENV=production bun x next build",
+    "start": "bun x next start",
+    "lint": "bun x next lint",
+    "typecheck": "bun x tsc --noEmit"
   },
   "dependencies": {
     "@genkit-ai/google-genai": "^1.20.0",
