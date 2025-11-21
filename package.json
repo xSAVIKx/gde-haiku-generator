@@ -3,13 +3,13 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "bun --bun next dev --turbopack -p 9002",
-    "genkit:dev": "bun --bun genkit start -- tsx src/ai/dev.ts",
-    "genkit:watch": "bun --bun genkit start -- tsx --watch src/ai/dev.ts",
-    "build": "bun --bun NODE_ENV=production next build",
-    "start": "bun --bun next start",
-    "lint": "bun --bun next lint",
-    "typecheck": "bun --bun tsc --noEmit"
+    "dev": "next dev --turbopack -p 9002",
+    "genkit:dev": "genkit start -- tsx src/ai/dev.ts",
+    "genkit:watch": "genkit start -- tsx --watch src/ai/dev.ts",
+    "build": "NODE_ENV=production next build",
+    "start": "next start",
+    "lint": "next lint",
+    "typecheck": "tsc --noEmit"
   },
   "dependencies": {
     "@genkit-ai/google-genai": "^1.20.0",
@@ -56,7 +56,6 @@
     "zod": "^3.24.2"
   },
   "devDependencies": {
-    "@types/bun": "latest",
     "@types/node": "^20",
     "@types/react": "^18",
     "@types/react-dom": "^18",
